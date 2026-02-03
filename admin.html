@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>運営画面</title>
+</head>
+<body>
+
+<h2>台の更新</h2>
+
+台番号:
+<select id="tableNo">
+  <option value="1">1番台</option>
+  <option value="2">2番台</option>
+  <option value="3">3番台</option>
+</select>
+
+<br><br>
+
+状態:
+<select id="status">
+  <option value="試合中">試合中</option>
+  <option value="空き">空き</option>
+  <option value="呼び出し中">呼び出し中</option>
+</select>
+
+<br><br>
+
+選手A:
+<input id="playerA" type="text">
+
+<br><br>
+
+選手B:
+<input id="playerB" type="text">
+
+<br><br>
+
+<button onclick="updateTable()">更新</button>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm"
+
+const supabaseUrl = "https://rqzytoqkfehhwufwivep.supabase.co"
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxenl0b3FrZmVoaHd1ZndpdmVwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MDAyNzgwMCwiZXhwIjoyMDg1NjAzODAwfQ.Uzww0cYUp1iqxTjC0vpeqhotF47aQ7dZ31tvdCBs9SY"
+const supabase = createClient(supabaseUrl, supabaseKey)
+
+async function updateTable() {
+  const tableNo = document.getElementById("tableNo").value
+  const status = document.getElementById("status").value
+  const playerA = document.getElementById("playerA").value
+  const playerB = document.getElementById("playerB").value
+
+  await supabase.from("tables").update({
+    status: status,
+    player_a: playerA,
+    player_b: playerB
+  }).eq("table_no", tableNo)
+
+  alert("更新しました")
+}
+</script>
+
+</body>
+</html>
